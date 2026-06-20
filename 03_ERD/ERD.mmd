@@ -1,0 +1,141 @@
+%% LSBU Health Club Database - Entity Relationship Diagram
+%% CSI_5_BDD Resit Coursework - Task 1
+%% Editable: paste into mermaid.live, or import the .drawio version into draw.io
+%% Notation: PK = primary key, FK = foreign key
+
+erDiagram
+    PERSON ||--o| MEMBER : "is-a"
+    PERSON ||--o| INSTRUCTOR : "is-a"
+    MEMBER ||--o{ MEMBER_ACCOUNT : "holds"
+    ACCOUNT ||--o{ MEMBER_ACCOUNT : "held-by"
+    MEMBER ||--o{ WRISTBAND : "issued"
+    WRISTBAND ||--o{ BUILDING_ACCESS : "scans"
+    WRISTBAND ||--o{ EQUIPMENT_USAGE : "tracks"
+    EQUIPMENT ||--o{ EQUIPMENT_USAGE : "used-in"
+    CLASS ||--o{ CLASS_SCHEDULE : "scheduled-as"
+    INSTRUCTOR ||--o{ CLASS_SCHEDULE : "teaches"
+    INSTRUCTOR ||--o{ CLASS_QUALIFICATION : "qualified-for"
+    CLASS ||--o{ CLASS_QUALIFICATION : "qualifies"
+    CLASS_SCHEDULE ||--o{ BOOKING : "booked-in"
+    MEMBER ||--o{ BOOKING : "makes"
+    BOOKING ||--o| ATTENDANCE : "produces"
+    INSTRUCTOR ||--o{ PT_CONTRACT : "provides"
+    MEMBER ||--o{ PT_CONTRACT : "contracts"
+    MEMBER ||--o{ MEMBER_HEALTH_DATA : "records"
+    ACCOUNT ||--o{ PAYMENT : "billed"
+
+    PERSON {
+        int PersonID PK
+        varchar FirstName
+        varchar LastName
+        date DateOfBirth
+        varchar AddressLine1
+        varchar City
+        varchar Postcode
+        varchar Phone
+    }
+    MEMBER {
+        int MemberID PK "= PersonID, starts at student ID +10"
+        int PersonID FK
+        date RenewalDate
+        decimal MonthlyFee
+        varchar PaymentType "monthly | payg"
+    }
+    INSTRUCTOR {
+        int InstructorID PK
+        int PersonID FK
+        varchar JobTitle
+        varchar PayGrade
+        date HireDate
+    }
+    ACCOUNT {
+        int AccountID PK
+        date DateOpened
+        decimal DiscountPercent
+    }
+    MEMBER_ACCOUNT {
+        int MemberID PK,FK
+        int AccountID PK,FK
+    }
+    WRISTBAND {
+        int WristbandID PK
+        int MemberID FK
+        date IssueDate
+        bit IsActive
+    }
+    BUILDING_ACCESS {
+        int AccessID PK
+        int WristbandID FK
+        datetime ScanTime
+        varchar Direction "in | out"
+    }
+    CLASS {
+        int ClassID PK
+        varchar ClassName
+        decimal ClassPrice
+        varchar Description
+    }
+    CLASS_SCHEDULE {
+        int ScheduleID PK
+        int ClassID FK
+        int InstructorID FK
+        date SessionDate
+        time StartTime
+        int DurationMins
+        int MaxCapacity
+    }
+    CLASS_QUALIFICATION {
+        int InstructorID PK,FK
+        int ClassID PK,FK
+        date CertifiedDate
+    }
+    BOOKING {
+        int BookingID PK
+        int ScheduleID FK
+        int MemberID FK
+        datetime BookingDateTime
+        varchar Status "booked | cancelled"
+    }
+    ATTENDANCE {
+        int AttendanceID PK
+        int BookingID FK
+        bit Attended
+        datetime CheckInTime
+    }
+    EQUIPMENT {
+        int EquipmentID PK
+        varchar EquipmentName
+        varchar EquipmentType
+        decimal RatePerMinute
+    }
+    EQUIPMENT_USAGE {
+        int UsageID PK
+        int WristbandID FK
+        int EquipmentID FK
+        datetime StartTime
+        int DurationMins
+        decimal Charge
+    }
+    PT_CONTRACT {
+        int ContractID PK
+        int InstructorID FK
+        int MemberID FK
+        date StartDate
+        int DurationMonths
+        decimal Fee
+    }
+    MEMBER_HEALTH_DATA {
+        int HealthDataID PK
+        int MemberID FK
+        date RecordedDate
+        decimal WeightKg
+        decimal HeightCm
+        varchar Notes "disabilities / additional needs"
+    }
+    PAYMENT {
+        int PaymentID PK
+        int AccountID FK
+        datetime PaymentDateTime
+        decimal Amount
+        varchar PaymentMethod
+    }

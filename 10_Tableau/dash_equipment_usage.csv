@@ -1,0 +1,21 @@
+EquipmentName,EquipmentType,TotalMinutes,TotalCharge,UsageCount
+Treadmill A,Treadmill,39,5.85,1
+Treadmill B,Treadmill,26,3.9,1
+Cross Trainer 1,CrossTrainer,20,2.4,1
+Cross Trainer 2,CrossTrainer,34,4.08,1
+Spin Bike 1,SpinBike,34,3.4,1
+Spin Bike 2,SpinBike,45,4.5,1
+Rowing Machine,Rower,38,4.94,1
+Leg Press,Strength,37,2.96,1
+Lat Pulldown,Strength,18,1.44,1
+Smith Machine,Strength,39,3.51,1
+Treadmill C,Treadmill,41,6.15,1
+Elliptical,CrossTrainer,20,2.4,1
+Assault Bike,SpinBike,45,6.3,1
+Dumbbell Rack,Strength,24,1.2,1
+Cable Machine,Strength,18,1.44,1
+Stair Climber,Cardio,33,4.29,1
+Rowing Machine 2,Rower,15,1.95,1
+Hack Squat,Strength,44,3.96,1
+Chest Press,Strength,24,1.92,1
+Spin Bike 3,SpinBike,33,3.3,1

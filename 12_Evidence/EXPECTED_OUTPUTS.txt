@@ -1,0 +1,69 @@
+
+======================================================================
+TASK 4a — Members above average monthly bookings (July 2026)
+======================================================================
+MemberID | First | Last | Bookings
+------------------------------------------------------------
+8000330 | Harry | Walker | 15
+8000220 | Olivia | Patel | 12
+8000390 | Leo | Harris | 12
+8000240 | Sophie | Khan | 11
+8000270 | Noah | Taylor | 11
+8000310 | Omar | Ahmed | 11
+8000350 | Ethan | Green | 11
+8000250 | Liam | Brown | 10
+8000280 | Emily | Evans | 10
+8000320 | Chloe | Clarke | 10
+8000360 | Mia | Hall | 10
+8000400 | Freya | Martin | 10
+(12 rows)
+
+======================================================================
+TASK 4b — Sessions over 90% capacity
+======================================================================
+Sched | Class | Date | Cap | Booked | Pct%
+------------------------------------------------------------
+1 | Yoga | 2026-07-01 | 10 | 10 | 100.0
+3 | Step Aerobics | 2026-07-03 | 10 | 10 | 100.0
+5 | Boxing Fit | 2026-07-05 | 12 | 12 | 100.0
+7 | HIIT | 2026-07-07 | 12 | 12 | 100.0
+8 | Body Pump | 2026-07-08 | 10 | 10 | 100.0
+14 | Zumba | 2026-07-14 | 12 | 12 | 100.0
+15 | HIIT | 2026-07-15 | 10 | 10 | 100.0
+20 | Pilates | 2026-07-20 | 12 | 12 | 100.0
+16 | Body Pump | 2026-07-16 | 15 | 14 | 93.3
+(9 rows)
+
+======================================================================
+TASK 4c — Instructors qualified but never taught that class
+======================================================================
+InstrID | First | Last | ClassID | Class
+------------------------------------------------------------
+9000250 | Ryan | Hall | 1 | Yoga
+9000250 | Ryan | Hall | 8 | Body Pump
+9000260 | Maya | Wood | 1 | Yoga
+9000260 | Maya | Wood | 2 | Spin
+9000270 | Adam | Lewis | 2 | Spin
+9000270 | Adam | Lewis | 3 | Step Aerobics
+9000280 | Ruby | Harris | 3 | Step Aerobics
+9000280 | Ruby | Harris | 4 | Pilates
+9000290 | Sam | Martin | 4 | Pilates
+9000290 | Sam | Martin | 5 | Boxing Fit
+(10 rows)
+
+======================================================================
+TASK 4e — Revenue report sample (proc logic), Yoga & Spin, July 2026
+======================================================================
+Class | Sessions | Bookings | Revenue
+------------------------------------------------------------
+Yoga | 3 | 34 | 1190.0
+(1 rows)
+Class | Sessions | Bookings | Revenue
+------------------------------------------------------------
+Spin | 3 | 29 | 1160.0
+(1 rows)
+
+
+NOTE: 4d trigger is procedural (T-SQL only). Validated separately:
+  wristband 7000 (recent scan) -> INSERT ALLOWED
+  wristband 7001 / 7005 (no recent scan) -> INSERT BLOCKED by trigger

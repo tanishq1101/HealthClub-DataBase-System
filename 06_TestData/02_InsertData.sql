@@ -1,0 +1,635 @@
+/* ============================================================================
+   LSBU HEALTH CLUB  -  Task 3: Test Data (MS SQL Server / T-SQL)
+   Run AFTER 01_CreateTables.sql.
+   ----------------------------------------------------------------------------
+   STUDENT ID: the first Member ID is the student ID, then +10 each (per brief).
+   Placeholder used: 8000210.  >>> SWAP THIS FOR YOUR REAL LSBU ID <<<
+   To change it: find/replace the leading member-ID block, or regenerate.
+   ============================================================================ */
+USE HealthClub;
+GO
+
+/* ---- PERSON (supertype: 20 members + 20 instructors) ---- */
+INSERT INTO dbo.Person VALUES (8000210,'James','Smith','1995-02-01','29 High St','London','SE24 2AB','07826600539');
+INSERT INTO dbo.Person VALUES (8000220,'Olivia','Patel','1998-09-03','4 High St','London','SE7 4AB','07642621108');
+INSERT INTO dbo.Person VALUES (8000230,'Mohammed','Jones','1994-01-18','90 High St','Lewisham','SE14 4AB','07582334538');
+INSERT INTO dbo.Person VALUES (8000240,'Sophie','Khan','1993-05-26','90 High St','Bromley','SE11 5AB','07266944844');
+INSERT INTO dbo.Person VALUES (8000250,'Liam','Brown','1981-06-04','13 High St','Croydon','SE28 6AB','07748245888');
+INSERT INTO dbo.Person VALUES (8000260,'Aisha','Wilson','1983-01-24','49 High St','London','SE18 5AB','07990566476');
+INSERT INTO dbo.Person VALUES (8000270,'Noah','Taylor','1995-10-28','91 High St','London','SE2 4AB','07930075810');
+INSERT INTO dbo.Person VALUES (8000280,'Emily','Evans','1984-02-28','49 High St','Croydon','SE15 6AB','07274648506');
+INSERT INTO dbo.Person VALUES (8000290,'Daniel','Roberts','1986-06-07','88 High St','Greenwich','SE3 3AB','07673528321');
+INSERT INTO dbo.Person VALUES (8000300,'Grace','Davies','1998-04-06','82 High St','Greenwich','SE18 4AB','07835098955');
+INSERT INTO dbo.Person VALUES (8000310,'Omar','Ahmed','1985-01-08','52 High St','Croydon','SE3 4AB','07709004943');
+INSERT INTO dbo.Person VALUES (8000320,'Chloe','Clarke','2003-12-11','51 High St','Greenwich','SE15 3AB','07384412919');
+INSERT INTO dbo.Person VALUES (8000330,'Harry','Walker','1979-04-24','34 High St','Greenwich','SE19 7AB','07726563708');
+INSERT INTO dbo.Person VALUES (8000340,'Ava','Hughes','1987-06-08','12 High St','Camden','SE2 2AB','07264112119');
+INSERT INTO dbo.Person VALUES (8000350,'Ethan','Green','1995-03-26','50 High St','Bromley','SE20 8AB','07668132202');
+INSERT INTO dbo.Person VALUES (8000360,'Mia','Hall','1983-09-28','15 High St','Greenwich','SE18 5AB','07925276600');
+INSERT INTO dbo.Person VALUES (8000370,'Jack','Wood','1995-06-04','21 High St','Bromley','SE1 5AB','07637500247');
+INSERT INTO dbo.Person VALUES (8000380,'Isla','Lewis','1999-03-17','39 High St','Camden','SE21 9AB','07753876785');
+INSERT INTO dbo.Person VALUES (8000390,'Leo','Harris','1981-03-12','1 High St','Lewisham','SE11 8AB','07120912992');
+INSERT INTO dbo.Person VALUES (8000400,'Freya','Martin','1978-06-27','31 High St','Lewisham','SE3 2AB','07885879795');
+INSERT INTO dbo.Person VALUES (9000100,'Aisha','Smith','1985-02-25','69 Park Rd','Camden','SE5 3CD','07808402051');
+INSERT INTO dbo.Person VALUES (9000110,'Noah','Patel','1997-10-14','28 Park Rd','Lewisham','SE25 4CD','07865523129');
+INSERT INTO dbo.Person VALUES (9000120,'Emily','Jones','1984-09-15','16 Park Rd','London','SE8 2CD','07463016614');
+INSERT INTO dbo.Person VALUES (9000130,'Daniel','Khan','1977-01-03','91 Park Rd','Greenwich','SE2 4CD','07172370545');
+INSERT INTO dbo.Person VALUES (9000140,'Grace','Brown','1978-11-16','28 Park Rd','Lewisham','SE5 8CD','07360916298');
+INSERT INTO dbo.Person VALUES (9000150,'Omar','Wilson','1991-07-12','55 Park Rd','Bromley','SE15 1CD','07823019672');
+INSERT INTO dbo.Person VALUES (9000160,'Chloe','Taylor','1993-06-26','14 Park Rd','London','SE7 4CD','07675832441');
+INSERT INTO dbo.Person VALUES (9000170,'Harry','Evans','1984-04-28','10 Park Rd','Bromley','SE26 9CD','07205128697');
+INSERT INTO dbo.Person VALUES (9000180,'Ava','Roberts','1994-04-06','53 Park Rd','Bromley','SE16 4CD','07530613729');
+INSERT INTO dbo.Person VALUES (9000190,'Ethan','Davies','1978-08-10','55 Park Rd','Greenwich','SE24 9CD','07810678904');
+INSERT INTO dbo.Person VALUES (9000200,'Mia','Ahmed','1976-01-19','95 Park Rd','Lewisham','SE2 6CD','07161380746');
+INSERT INTO dbo.Person VALUES (9000210,'Jack','Clarke','1986-03-02','66 Park Rd','London','SE28 3CD','07173574218');
+INSERT INTO dbo.Person VALUES (9000220,'Isla','Walker','1973-10-08','75 Park Rd','Lewisham','SE2 2CD','07550139320');
+INSERT INTO dbo.Person VALUES (9000230,'Leo','Hughes','1978-04-22','92 Park Rd','Croydon','SE8 5CD','07524971817');
+INSERT INTO dbo.Person VALUES (9000240,'Freya','Green','1980-02-01','59 Park Rd','Lewisham','SE19 2CD','07178663096');
+INSERT INTO dbo.Person VALUES (9000250,'Ryan','Hall','1981-02-08','48 Park Rd','Croydon','SE6 8CD','07995226828');
+INSERT INTO dbo.Person VALUES (9000260,'Maya','Wood','1990-09-01','86 Park Rd','Camden','SE18 5CD','07812308209');
+INSERT INTO dbo.Person VALUES (9000270,'Adam','Lewis','1993-09-05','35 Park Rd','Croydon','SE20 4CD','07870530217');
+INSERT INTO dbo.Person VALUES (9000280,'Ruby','Harris','1978-09-16','33 Park Rd','Camden','SE2 2CD','07781057736');
+INSERT INTO dbo.Person VALUES (9000290,'Sam','Martin','1994-03-21','34 Park Rd','London','SE24 8CD','07692362342');
+GO
+
+/* ---- MEMBER (MemberID = PersonID; first = student ID, +10 each) ---- */
+INSERT INTO dbo.Member VALUES (8000210,'2026-10-08',0,'payg');
+INSERT INTO dbo.Member VALUES (8000220,'2026-12-14',35,'monthly');
+INSERT INTO dbo.Member VALUES (8000230,'2026-09-23',55,'monthly');
+INSERT INTO dbo.Member VALUES (8000240,'2026-08-25',35,'monthly');
+INSERT INTO dbo.Member VALUES (8000250,'2026-08-13',0,'payg');
+INSERT INTO dbo.Member VALUES (8000260,'2026-11-18',35,'monthly');
+INSERT INTO dbo.Member VALUES (8000270,'2026-10-19',35,'monthly');
+INSERT INTO dbo.Member VALUES (8000280,'2026-09-28',35,'monthly');
+INSERT INTO dbo.Member VALUES (8000290,'2026-10-23',0,'payg');
+INSERT INTO dbo.Member VALUES (8000300,'2026-11-13',45,'monthly');
+INSERT INTO dbo.Member VALUES (8000310,'2026-08-26',45,'monthly');
+INSERT INTO dbo.Member VALUES (8000320,'2026-09-21',45,'monthly');
+INSERT INTO dbo.Member VALUES (8000330,'2026-12-18',0,'payg');
+INSERT INTO dbo.Member VALUES (8000340,'2026-09-17',45,'monthly');
+INSERT INTO dbo.Member VALUES (8000350,'2026-11-20',35,'monthly');
+INSERT INTO dbo.Member VALUES (8000360,'2026-08-22',55,'monthly');
+INSERT INTO dbo.Member VALUES (8000370,'2026-10-14',0,'payg');
+INSERT INTO dbo.Member VALUES (8000380,'2026-08-28',55,'monthly');
+INSERT INTO dbo.Member VALUES (8000390,'2026-09-18',55,'monthly');
+INSERT INTO dbo.Member VALUES (8000400,'2026-10-08',35,'monthly');
+GO
+
+/* ---- INSTRUCTOR ---- */
+INSERT INTO dbo.Instructor VALUES (9000100,'Instructor','G5','2019-05-17');
+INSERT INTO dbo.Instructor VALUES (9000110,'Instructor','G4','2023-11-12');
+INSERT INTO dbo.Instructor VALUES (9000120,'Senior Instructor','G5','2022-04-19');
+INSERT INTO dbo.Instructor VALUES (9000130,'Senior Instructor','G4','2018-09-08');
+INSERT INTO dbo.Instructor VALUES (9000140,'Instructor','G4','2019-02-04');
+INSERT INTO dbo.Instructor VALUES (9000150,'Head Coach','G5','2018-01-13');
+INSERT INTO dbo.Instructor VALUES (9000160,'Instructor','G3','2021-03-09');
+INSERT INTO dbo.Instructor VALUES (9000170,'Senior Instructor','G5','2022-01-03');
+INSERT INTO dbo.Instructor VALUES (9000180,'Senior Instructor','G3','2021-01-13');
+INSERT INTO dbo.Instructor VALUES (9000190,'Head Coach','G4','2019-04-10');
+INSERT INTO dbo.Instructor VALUES (9000200,'Senior Instructor','G5','2021-09-28');
+INSERT INTO dbo.Instructor VALUES (9000210,'Head Coach','G3','2023-04-13');
+INSERT INTO dbo.Instructor VALUES (9000220,'Head Coach','G5','2022-09-11');
+INSERT INTO dbo.Instructor VALUES (9000230,'Senior Instructor','G5','2023-05-15');
+INSERT INTO dbo.Instructor VALUES (9000240,'Head Coach','G3','2022-05-05');
+INSERT INTO dbo.Instructor VALUES (9000250,'Head Coach','G5','2020-10-26');
+INSERT INTO dbo.Instructor VALUES (9000260,'Senior Instructor','G3','2020-02-04');
+INSERT INTO dbo.Instructor VALUES (9000270,'Instructor','G3','2023-11-28');
+INSERT INTO dbo.Instructor VALUES (9000280,'Instructor','G4','2018-01-11');
+INSERT INTO dbo.Instructor VALUES (9000290,'Head Coach','G4','2022-01-04');
+GO
+
+/* ---- ACCOUNT (20) ---- */
+INSERT INTO dbo.Account VALUES (5000,'2024-11-22',10);
+INSERT INTO dbo.Account VALUES (5001,'2024-12-06',10);
+INSERT INTO dbo.Account VALUES (5002,'2024-03-20',15);
+INSERT INTO dbo.Account VALUES (5003,'2024-01-13',15);
+INSERT INTO dbo.Account VALUES (5004,'2024-10-22',0);
+INSERT INTO dbo.Account VALUES (5005,'2024-02-21',10);
+INSERT INTO dbo.Account VALUES (5006,'2024-03-28',10);
+INSERT INTO dbo.Account VALUES (5007,'2024-03-02',5);
+INSERT INTO dbo.Account VALUES (5008,'2024-07-11',0);
+INSERT INTO dbo.Account VALUES (5009,'2024-08-11',5);
+INSERT INTO dbo.Account VALUES (5010,'2024-07-09',10);
+INSERT INTO dbo.Account VALUES (5011,'2024-05-27',0);
+INSERT INTO dbo.Account VALUES (5012,'2024-08-01',15);
+INSERT INTO dbo.Account VALUES (5013,'2024-01-12',0);
+INSERT INTO dbo.Account VALUES (5014,'2024-11-03',0);
+INSERT INTO dbo.Account VALUES (5015,'2024-01-08',0);
+INSERT INTO dbo.Account VALUES (5016,'2024-01-20',0);
+INSERT INTO dbo.Account VALUES (5017,'2024-04-05',10);
+INSERT INTO dbo.Account VALUES (5018,'2024-11-04',15);
+INSERT INTO dbo.Account VALUES (5019,'2024-04-15',5);
+GO
+
+/* ---- MEMBER_ACCOUNT (M:N bridge) ---- */
+INSERT INTO dbo.MemberAccount VALUES (8000210,5000);
+INSERT INTO dbo.MemberAccount VALUES (8000210,5001);
+INSERT INTO dbo.MemberAccount VALUES (8000220,5001);
+INSERT INTO dbo.MemberAccount VALUES (8000230,5001);
+INSERT INTO dbo.MemberAccount VALUES (8000230,5002);
+INSERT INTO dbo.MemberAccount VALUES (8000240,5003);
+INSERT INTO dbo.MemberAccount VALUES (8000250,5004);
+INSERT INTO dbo.MemberAccount VALUES (8000260,5005);
+INSERT INTO dbo.MemberAccount VALUES (8000270,5006);
+INSERT INTO dbo.MemberAccount VALUES (8000280,5007);
+INSERT INTO dbo.MemberAccount VALUES (8000290,5008);
+INSERT INTO dbo.MemberAccount VALUES (8000300,5009);
+INSERT INTO dbo.MemberAccount VALUES (8000310,5010);
+INSERT INTO dbo.MemberAccount VALUES (8000320,5011);
+INSERT INTO dbo.MemberAccount VALUES (8000330,5012);
+INSERT INTO dbo.MemberAccount VALUES (8000340,5013);
+INSERT INTO dbo.MemberAccount VALUES (8000350,5014);
+INSERT INTO dbo.MemberAccount VALUES (8000360,5015);
+INSERT INTO dbo.MemberAccount VALUES (8000370,5016);
+INSERT INTO dbo.MemberAccount VALUES (8000380,5017);
+INSERT INTO dbo.MemberAccount VALUES (8000390,5018);
+INSERT INTO dbo.MemberAccount VALUES (8000400,5019);
+GO
+
+/* ---- WRISTBAND (one per member) ---- */
+INSERT INTO dbo.Wristband VALUES (7000,8000210,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7001,8000220,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7002,8000230,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7003,8000240,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7004,8000250,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7005,8000260,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7006,8000270,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7007,8000280,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7008,8000290,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7009,8000300,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7010,8000310,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7011,8000320,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7012,8000330,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7013,8000340,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7014,8000350,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7015,8000360,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7016,8000370,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7017,8000380,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7018,8000390,'2025-01-01',1);
+INSERT INTO dbo.Wristband VALUES (7019,8000400,'2025-01-01',1);
+GO
+
+/* ---- BUILDING_ACCESS (recent scans; some members deliberately have none) ---- */
+INSERT INTO dbo.BuildingAccess VALUES (1,7000,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (2,7000,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (3,7001,'2026-06-23 09:00:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (4,7002,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (5,7002,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (6,7003,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (7,7003,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (8,7004,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (9,7004,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (10,7005,'2026-06-23 09:00:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (11,7006,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (12,7006,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (13,7007,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (14,7007,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (15,7008,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (16,7008,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (17,7009,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (18,7009,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (19,7010,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (20,7010,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (21,7011,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (22,7011,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (23,7012,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (24,7012,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (25,7013,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (26,7013,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (27,7014,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (28,7014,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (29,7015,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (30,7015,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (31,7016,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (32,7016,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (33,7017,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (34,7017,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (35,7018,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (36,7018,'2026-07-01 09:30:00','out');
+INSERT INTO dbo.BuildingAccess VALUES (37,7019,'2026-07-01 07:30:00','in');
+INSERT INTO dbo.BuildingAccess VALUES (38,7019,'2026-07-01 09:30:00','out');
+GO
+
+/* ---- CLASS (8) ---- */
+INSERT INTO dbo.Class VALUES (1,'Yoga',35,'Hatha & vinyasa yoga');
+INSERT INTO dbo.Class VALUES (2,'Spin',40,'High-intensity cycling');
+INSERT INTO dbo.Class VALUES (3,'Step Aerobics',30,'Choreographed step');
+INSERT INTO dbo.Class VALUES (4,'Pilates',35,'Core conditioning');
+INSERT INTO dbo.Class VALUES (5,'Boxing Fit',40,'Boxing circuit');
+INSERT INTO dbo.Class VALUES (6,'Zumba',30,'Dance fitness');
+INSERT INTO dbo.Class VALUES (7,'HIIT',38,'Interval training');
+INSERT INTO dbo.Class VALUES (8,'Body Pump',36,'Weighted reps');
+INSERT INTO dbo.Class VALUES (9,'Aqua Aerobics',32,'Low-impact pool workout');
+INSERT INTO dbo.Class VALUES (10,'Kickboxing',40,'Martial-arts cardio');
+INSERT INTO dbo.Class VALUES (11,'Body Combat',38,'High-energy combat moves');
+INSERT INTO dbo.Class VALUES (12,'Barre',34,'Ballet-inspired conditioning');
+INSERT INTO dbo.Class VALUES (13,'Circuit Training',36,'Station-based circuits');
+INSERT INTO dbo.Class VALUES (14,'TRX Suspension',38,'Bodyweight suspension training');
+INSERT INTO dbo.Class VALUES (15,'Indoor Cycling',40,'Endurance cycling');
+INSERT INTO dbo.Class VALUES (16,'Stretch & Mobility',28,'Flexibility and recovery');
+INSERT INTO dbo.Class VALUES (17,'Power Yoga',37,'Dynamic strength yoga');
+INSERT INTO dbo.Class VALUES (18,'Bootcamp',39,'Outdoor-style conditioning');
+INSERT INTO dbo.Class VALUES (19,'Core Blast',30,'Abdominal and core focus');
+INSERT INTO dbo.Class VALUES (20,'Tai Chi',30,'Slow-flow mind-body class');
+GO
+
+/* ---- CLASS_SCHEDULE (20 sessions) ---- */
+INSERT INTO dbo.ClassSchedule VALUES (1,1,9000100,'2026-07-01','06:00:00',60,10);
+INSERT INTO dbo.ClassSchedule VALUES (2,2,9000110,'2026-07-02','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (3,3,9000120,'2026-07-03','06:00:00',60,10);
+INSERT INTO dbo.ClassSchedule VALUES (4,4,9000130,'2026-07-04','06:00:00',60,15);
+INSERT INTO dbo.ClassSchedule VALUES (5,5,9000140,'2026-07-05','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (6,6,9000150,'2026-07-06','06:00:00',60,20);
+INSERT INTO dbo.ClassSchedule VALUES (7,7,9000160,'2026-07-07','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (8,8,9000170,'2026-07-08','06:00:00',60,10);
+INSERT INTO dbo.ClassSchedule VALUES (9,1,9000180,'2026-07-09','06:00:00',60,15);
+INSERT INTO dbo.ClassSchedule VALUES (10,2,9000190,'2026-07-10','06:00:00',60,15);
+INSERT INTO dbo.ClassSchedule VALUES (11,3,9000200,'2026-07-11','06:00:00',60,10);
+INSERT INTO dbo.ClassSchedule VALUES (12,4,9000210,'2026-07-12','06:00:00',60,15);
+INSERT INTO dbo.ClassSchedule VALUES (13,5,9000220,'2026-07-13','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (14,6,9000230,'2026-07-14','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (15,7,9000240,'2026-07-15','06:00:00',60,10);
+INSERT INTO dbo.ClassSchedule VALUES (16,8,9000100,'2026-07-16','06:00:00',60,15);
+INSERT INTO dbo.ClassSchedule VALUES (17,1,9000110,'2026-07-17','06:00:00',60,20);
+INSERT INTO dbo.ClassSchedule VALUES (18,2,9000120,'2026-07-18','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (19,3,9000130,'2026-07-19','06:00:00',60,12);
+INSERT INTO dbo.ClassSchedule VALUES (20,4,9000140,'2026-07-20','06:00:00',60,12);
+GO
+
+/* ---- CLASS_QUALIFICATION ---- */
+INSERT INTO dbo.ClassQualification VALUES (9000100,1,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000110,2,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000120,3,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000130,4,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000140,5,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000150,6,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000160,7,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000170,8,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000180,1,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000190,2,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000200,3,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000210,4,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000220,5,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000230,6,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000240,7,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000250,8,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000250,1,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000260,1,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000260,2,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000270,2,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000270,3,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000280,3,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000280,4,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000290,4,'2023-06-01');
+INSERT INTO dbo.ClassQualification VALUES (9000290,5,'2023-06-01');
+GO
+
+/* ---- BOOKING ---- */
+INSERT INTO dbo.Booking VALUES (1,1,8000260,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (2,1,8000340,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (3,1,8000210,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (4,1,8000400,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (5,1,8000310,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (6,1,8000330,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (7,1,8000270,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (8,1,8000350,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (9,1,8000360,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (10,1,8000240,'2026-06-30 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (11,2,8000260,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (12,2,8000240,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (13,2,8000330,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (14,2,8000220,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (15,2,8000360,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (16,2,8000390,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (17,2,8000350,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (18,2,8000280,'2026-07-01 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (19,3,8000320,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (20,3,8000300,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (21,3,8000280,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (22,3,8000380,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (23,3,8000210,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (24,3,8000310,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (25,3,8000240,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (26,3,8000270,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (27,3,8000260,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (28,3,8000250,'2026-07-02 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (29,4,8000290,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (30,4,8000320,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (31,4,8000370,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (32,4,8000330,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (33,4,8000310,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (34,4,8000210,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (35,4,8000220,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (36,4,8000250,'2026-07-03 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (37,5,8000260,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (38,5,8000390,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (39,5,8000290,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (40,5,8000220,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (41,5,8000240,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (42,5,8000300,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (43,5,8000270,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (44,5,8000400,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (45,5,8000320,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (46,5,8000330,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (47,5,8000340,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (48,5,8000380,'2026-07-04 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (49,6,8000330,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (50,6,8000390,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (51,6,8000270,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (52,6,8000290,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (53,6,8000220,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (54,6,8000320,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (55,6,8000380,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (56,6,8000210,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (57,6,8000370,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (58,6,8000350,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (59,6,8000240,'2026-07-05 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (60,7,8000320,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (61,7,8000340,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (62,7,8000230,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (63,7,8000310,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (64,7,8000370,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (65,7,8000360,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (66,7,8000390,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (67,7,8000220,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (68,7,8000400,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (69,7,8000250,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (70,7,8000290,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (71,7,8000350,'2026-07-06 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (72,8,8000340,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (73,8,8000310,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (74,8,8000330,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (75,8,8000300,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (76,8,8000250,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (77,8,8000240,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (78,8,8000270,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (79,8,8000390,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (80,8,8000400,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (81,8,8000380,'2026-07-07 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (82,9,8000400,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (83,9,8000390,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (84,9,8000300,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (85,9,8000330,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (86,9,8000210,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (87,9,8000250,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (88,9,8000350,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (89,9,8000240,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (90,9,8000270,'2026-07-08 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (91,10,8000350,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (92,10,8000400,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (93,10,8000390,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (94,10,8000270,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (95,10,8000360,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (96,10,8000330,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (97,10,8000380,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (98,10,8000320,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (99,10,8000230,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (100,10,8000310,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (101,10,8000220,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (102,10,8000250,'2026-07-09 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (103,11,8000400,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (104,11,8000310,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (105,11,8000230,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (106,11,8000280,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (107,11,8000300,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (108,11,8000240,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (109,11,8000330,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (110,11,8000350,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (111,11,8000380,'2026-07-10 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (112,12,8000220,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (113,12,8000280,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (114,12,8000360,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (115,12,8000230,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (116,12,8000350,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (117,12,8000270,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (118,12,8000310,'2026-07-11 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (119,13,8000270,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (120,13,8000330,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (121,13,8000360,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (122,13,8000390,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (123,13,8000280,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (124,13,8000230,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (125,13,8000310,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (126,13,8000320,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (127,13,8000210,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (128,13,8000220,'2026-07-12 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (129,14,8000340,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (130,14,8000280,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (131,14,8000260,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (132,14,8000370,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (133,14,8000350,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (134,14,8000210,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (135,14,8000290,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (136,14,8000240,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (137,14,8000220,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (138,14,8000390,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (139,14,8000230,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (140,14,8000310,'2026-07-13 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (141,15,8000370,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (142,15,8000380,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (143,15,8000310,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (144,15,8000350,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (145,15,8000340,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (146,15,8000360,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (147,15,8000290,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (148,15,8000280,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (149,15,8000230,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (150,15,8000330,'2026-07-14 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (151,16,8000290,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (152,16,8000280,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (153,16,8000400,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (154,16,8000370,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (155,16,8000360,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (156,16,8000310,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (157,16,8000240,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (158,16,8000250,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (159,16,8000390,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (160,16,8000220,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (161,16,8000330,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (162,16,8000340,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (163,16,8000300,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (164,16,8000230,'2026-07-15 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (165,17,8000380,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (166,17,8000230,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (167,17,8000250,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (168,17,8000400,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (169,17,8000280,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (170,17,8000270,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (171,17,8000320,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (172,17,8000390,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (173,17,8000340,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (174,17,8000240,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (175,17,8000220,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (176,17,8000350,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (177,17,8000290,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (178,17,8000330,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (179,17,8000370,'2026-07-16 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (180,18,8000340,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (181,18,8000220,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (182,18,8000270,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (183,18,8000400,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (184,18,8000330,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (185,18,8000350,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (186,18,8000360,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (187,18,8000300,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (188,18,8000320,'2026-07-17 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (189,19,8000390,'2026-07-18 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (190,19,8000330,'2026-07-18 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (191,19,8000360,'2026-07-18 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (192,19,8000210,'2026-07-18 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (193,19,8000320,'2026-07-18 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (194,19,8000250,'2026-07-18 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (195,20,8000330,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (196,20,8000340,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (197,20,8000380,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (198,20,8000280,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (199,20,8000360,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (200,20,8000240,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (201,20,8000250,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (202,20,8000270,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (203,20,8000370,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (204,20,8000210,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (205,20,8000400,'2026-07-19 08:00:00','booked');
+INSERT INTO dbo.Booking VALUES (206,20,8000260,'2026-07-19 08:00:00','booked');
+GO
+
+/* ---- ATTENDANCE (for ~first 20 bookings) ---- */
+INSERT INTO dbo.Attendance VALUES (1,1,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (2,2,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (3,3,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (4,4,0,NULL);
+INSERT INTO dbo.Attendance VALUES (5,5,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (6,6,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (7,7,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (8,8,0,NULL);
+INSERT INTO dbo.Attendance VALUES (9,9,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (10,10,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (11,11,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (12,12,0,NULL);
+INSERT INTO dbo.Attendance VALUES (13,13,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (14,14,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (15,15,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (16,16,0,NULL);
+INSERT INTO dbo.Attendance VALUES (17,17,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (18,18,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (19,19,1,'2026-07-01 06:01:00');
+INSERT INTO dbo.Attendance VALUES (20,20,0,NULL);
+GO
+
+/* ---- EQUIPMENT (20) ---- */
+INSERT INTO dbo.Equipment VALUES (1,'Treadmill A','Treadmill',0.15);
+INSERT INTO dbo.Equipment VALUES (2,'Treadmill B','Treadmill',0.15);
+INSERT INTO dbo.Equipment VALUES (3,'Cross Trainer 1','CrossTrainer',0.12);
+INSERT INTO dbo.Equipment VALUES (4,'Cross Trainer 2','CrossTrainer',0.12);
+INSERT INTO dbo.Equipment VALUES (5,'Spin Bike 1','SpinBike',0.1);
+INSERT INTO dbo.Equipment VALUES (6,'Spin Bike 2','SpinBike',0.1);
+INSERT INTO dbo.Equipment VALUES (7,'Rowing Machine','Rower',0.13);
+INSERT INTO dbo.Equipment VALUES (8,'Leg Press','Strength',0.08);
+INSERT INTO dbo.Equipment VALUES (9,'Lat Pulldown','Strength',0.08);
+INSERT INTO dbo.Equipment VALUES (10,'Smith Machine','Strength',0.09);
+INSERT INTO dbo.Equipment VALUES (11,'Treadmill C','Treadmill',0.15);
+INSERT INTO dbo.Equipment VALUES (12,'Elliptical','CrossTrainer',0.12);
+INSERT INTO dbo.Equipment VALUES (13,'Assault Bike','SpinBike',0.14);
+INSERT INTO dbo.Equipment VALUES (14,'Dumbbell Rack','Strength',0.05);
+INSERT INTO dbo.Equipment VALUES (15,'Cable Machine','Strength',0.08);
+INSERT INTO dbo.Equipment VALUES (16,'Stair Climber','Cardio',0.13);
+INSERT INTO dbo.Equipment VALUES (17,'Rowing Machine 2','Rower',0.13);
+INSERT INTO dbo.Equipment VALUES (18,'Hack Squat','Strength',0.09);
+INSERT INTO dbo.Equipment VALUES (19,'Chest Press','Strength',0.08);
+INSERT INTO dbo.Equipment VALUES (20,'Spin Bike 3','SpinBike',0.1);
+GO
+
+/* ---- EQUIPMENT_USAGE (20; only members WITH a recent scan) ---- */
+INSERT INTO dbo.EquipmentUsage VALUES (1,7000,1,'2026-07-01 08:00:00',39,5.85);
+INSERT INTO dbo.EquipmentUsage VALUES (2,7002,2,'2026-07-01 08:05:00',26,3.9);
+INSERT INTO dbo.EquipmentUsage VALUES (3,7003,3,'2026-07-01 08:10:00',20,2.4);
+INSERT INTO dbo.EquipmentUsage VALUES (4,7004,4,'2026-07-01 08:15:00',34,4.08);
+INSERT INTO dbo.EquipmentUsage VALUES (5,7006,5,'2026-07-01 08:20:00',34,3.4);
+INSERT INTO dbo.EquipmentUsage VALUES (6,7007,6,'2026-07-01 08:25:00',45,4.5);
+INSERT INTO dbo.EquipmentUsage VALUES (7,7008,7,'2026-07-01 08:30:00',38,4.94);
+INSERT INTO dbo.EquipmentUsage VALUES (8,7009,8,'2026-07-01 08:35:00',37,2.96);
+INSERT INTO dbo.EquipmentUsage VALUES (9,7010,9,'2026-07-01 08:40:00',18,1.44);
+INSERT INTO dbo.EquipmentUsage VALUES (10,7011,10,'2026-07-01 08:45:00',39,3.51);
+INSERT INTO dbo.EquipmentUsage VALUES (11,7012,11,'2026-07-01 08:50:00',41,6.15);
+INSERT INTO dbo.EquipmentUsage VALUES (12,7013,12,'2026-07-01 08:55:00',20,2.4);
+INSERT INTO dbo.EquipmentUsage VALUES (13,7014,13,'2026-07-01 09:00:00',45,6.3);
+INSERT INTO dbo.EquipmentUsage VALUES (14,7015,14,'2026-07-01 09:05:00',24,1.2);
+INSERT INTO dbo.EquipmentUsage VALUES (15,7016,15,'2026-07-01 09:10:00',18,1.44);
+INSERT INTO dbo.EquipmentUsage VALUES (16,7017,16,'2026-07-01 09:15:00',33,4.29);
+INSERT INTO dbo.EquipmentUsage VALUES (17,7018,17,'2026-07-01 09:20:00',15,1.95);
+INSERT INTO dbo.EquipmentUsage VALUES (18,7019,18,'2026-07-01 09:25:00',44,3.96);
+INSERT INTO dbo.EquipmentUsage VALUES (19,7000,19,'2026-07-01 09:30:00',24,1.92);
+INSERT INTO dbo.EquipmentUsage VALUES (20,7002,20,'2026-07-01 09:35:00',33,3.3);
+GO
+
+/* ---- PT_CONTRACT (20) ---- */
+INSERT INTO dbo.PTContract VALUES (8000,9000100,8000210,'2026-06-13',3,540);
+INSERT INTO dbo.PTContract VALUES (8001,9000110,8000220,'2026-02-03',6,540);
+INSERT INTO dbo.PTContract VALUES (8002,9000120,8000230,'2026-06-08',1,540);
+INSERT INTO dbo.PTContract VALUES (8003,9000130,8000240,'2026-03-28',6,540);
+INSERT INTO dbo.PTContract VALUES (8004,9000140,8000250,'2026-01-26',6,120);
+INSERT INTO dbo.PTContract VALUES (8005,9000150,8000260,'2026-03-18',3,540);
+INSERT INTO dbo.PTContract VALUES (8006,9000160,8000270,'2026-03-03',6,540);
+INSERT INTO dbo.PTContract VALUES (8007,9000170,8000280,'2026-03-01',3,300);
+INSERT INTO dbo.PTContract VALUES (8008,9000180,8000290,'2026-01-14',3,540);
+INSERT INTO dbo.PTContract VALUES (8009,9000190,8000300,'2026-04-23',1,300);
+INSERT INTO dbo.PTContract VALUES (8010,9000200,8000310,'2026-02-24',6,540);
+INSERT INTO dbo.PTContract VALUES (8011,9000210,8000320,'2026-03-20',6,300);
+INSERT INTO dbo.PTContract VALUES (8012,9000220,8000330,'2026-04-14',6,540);
+INSERT INTO dbo.PTContract VALUES (8013,9000230,8000340,'2026-03-11',1,120);
+INSERT INTO dbo.PTContract VALUES (8014,9000240,8000350,'2026-03-15',1,300);
+INSERT INTO dbo.PTContract VALUES (8015,9000250,8000360,'2026-05-20',6,300);
+INSERT INTO dbo.PTContract VALUES (8016,9000260,8000370,'2026-03-01',3,300);
+INSERT INTO dbo.PTContract VALUES (8017,9000270,8000380,'2026-02-16',1,300);
+INSERT INTO dbo.PTContract VALUES (8018,9000280,8000390,'2026-03-11',3,540);
+INSERT INTO dbo.PTContract VALUES (8019,9000290,8000400,'2026-06-09',6,120);
+GO
+
+/* ---- MEMBER_HEALTH_DATA (20) ---- */
+INSERT INTO dbo.MemberHealthData VALUES (9000,8000210,'2026-06-17',67.0,160.0,'Asthma');
+INSERT INTO dbo.MemberHealthData VALUES (9001,8000220,'2026-06-14',86.0,190.0,'Asthma');
+INSERT INTO dbo.MemberHealthData VALUES (9002,8000230,'2026-06-16',86.0,183.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9003,8000240,'2026-06-03',73.0,169.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9004,8000250,'2026-06-08',74.0,178.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9005,8000260,'2026-06-18',88.0,177.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9006,8000270,'2026-06-18',76.0,177.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9007,8000280,'2026-06-09',74.0,171.0,'Asthma');
+INSERT INTO dbo.MemberHealthData VALUES (9008,8000290,'2026-06-04',67.0,175.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9009,8000300,'2026-06-18',66.0,167.0,'Asthma');
+INSERT INTO dbo.MemberHealthData VALUES (9010,8000310,'2026-06-16',72.0,188.0,'Hearing aid');
+INSERT INTO dbo.MemberHealthData VALUES (9011,8000320,'2026-06-10',61.0,167.0,'Knee injury');
+INSERT INTO dbo.MemberHealthData VALUES (9012,8000330,'2026-06-08',78.0,166.0,'Knee injury');
+INSERT INTO dbo.MemberHealthData VALUES (9013,8000340,'2026-06-01',89.0,163.0,'Knee injury');
+INSERT INTO dbo.MemberHealthData VALUES (9014,8000350,'2026-06-02',58.0,190.0,'Knee injury');
+INSERT INTO dbo.MemberHealthData VALUES (9015,8000360,'2026-06-05',95.0,186.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9016,8000370,'2026-06-01',91.0,173.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9017,8000380,'2026-06-16',83.0,176.0,'Asthma');
+INSERT INTO dbo.MemberHealthData VALUES (9018,8000390,'2026-06-02',71.0,185.0,'None');
+INSERT INTO dbo.MemberHealthData VALUES (9019,8000400,'2026-06-03',80.0,186.0,'None');
+GO
+
+/* ---- PAYMENT (20) ---- */
+INSERT INTO dbo.Payment VALUES (6000,5000,'2026-06-19 18:00:00',35.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6001,5001,'2026-06-05 17:00:00',45.00,'Card');
+INSERT INTO dbo.Payment VALUES (6002,5002,'2026-06-08 09:00:00',120.00,'Card');
+INSERT INTO dbo.Payment VALUES (6003,5003,'2026-06-20 17:00:00',120.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6004,5004,'2026-06-25 16:00:00',55.00,'Card');
+INSERT INTO dbo.Payment VALUES (6005,5005,'2026-06-15 12:00:00',120.00,'Card');
+INSERT INTO dbo.Payment VALUES (6006,5006,'2026-06-10 17:00:00',120.00,'Card');
+INSERT INTO dbo.Payment VALUES (6007,5007,'2026-06-20 09:00:00',40.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6008,5008,'2026-06-09 18:00:00',35.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6009,5009,'2026-06-08 10:00:00',120.00,'Card');
+INSERT INTO dbo.Payment VALUES (6010,5010,'2026-06-06 08:00:00',55.00,'Card');
+INSERT INTO dbo.Payment VALUES (6011,5011,'2026-06-23 17:00:00',55.00,'GooglePay');
+INSERT INTO dbo.Payment VALUES (6012,5012,'2026-06-02 11:00:00',45.00,'GooglePay');
+INSERT INTO dbo.Payment VALUES (6013,5013,'2026-06-23 15:00:00',35.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6014,5014,'2026-06-09 18:00:00',120.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6015,5015,'2026-06-14 09:00:00',120.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6016,5016,'2026-06-21 10:00:00',45.00,'ApplePay');
+INSERT INTO dbo.Payment VALUES (6017,5017,'2026-06-03 08:00:00',40.00,'GooglePay');
+INSERT INTO dbo.Payment VALUES (6018,5018,'2026-06-20 17:00:00',45.00,'Card');
+INSERT INTO dbo.Payment VALUES (6019,5019,'2026-06-04 15:00:00',45.00,'Card');
+GO
+
+PRINT 'Test data inserted. First member ID = 8000210 (SWAP FOR REAL STUDENT ID).';
+GO

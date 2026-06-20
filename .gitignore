@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Tableau temp / backups (keep .twb/.twbx if you want them in the repo)
+*.twbr
+*.tmp
+~$*
+
+# Build / scratch artifacts
+node_modules/
+*.log
+
+# Graphviz intermediate (the leftover 'ERD' file with no extension)
+03_ERD/ERD
+
+# OS thumbnails
+Thumbs.db
